@@ -512,7 +512,7 @@ function miles(a, b) {
 function distFrom(zip, c) { return ZIPS[zip] ? miles(ZIPS[zip], [c.lat, c.lng]) : null; }
 // The provider's ticket link for the showing, else the theater's page.
 const showUrl = s => s.link || s.c.page || s.c.url || "#";
-const GENRES = "Horror|Comedy,Drama|Comedy,Drama|Animation,Sci-fi|Drama|Action|Drama,Thriller|Documentary|Horror|Drama,Thriller|Action,Drama||Action,Drama|Horror|Horror,Thriller|Action,Drama|Action|Event,Horror|Horror,Thriller|Drama,Thriller|Comedy,Romance||Animation,Sci-fi|Horror,Thriller|Event|Event|Event,Music|Action,Comedy|Action,Comedy|Drama,Music|Drama|Comedy,Event||Action,Family||Horror,Thriller|Event,Music|Horror,Thriller||Drama,Horror||Drama|Comedy,Horror|Comedy,Horror|Drama,Thriller|Horror,Thriller|Event,Horror|Horror|Drama,Music|Drama|Event,Music|Action,Thriller|Comedy,Drama|Horror|Horror|Event,Music|Action|Event|Horror|Horror,Thriller|Action,Animation||Art house|Action,Thriller|Drama|Drama|Art house,Drama||Action,Sci-fi|Horror|Horror|Horror|Documentary|Horror|Horror|Action,Comedy|Drama|Animation|Drama|Action,Drama|Horror|Drama|Comedy,Drama|Romance,Thriller|Drama|Action,Sci-fi||Horror,Sci-fi|Documentary||Comedy,Horror|Action||Comedy,Drama|Horror,Thriller|Horror|Drama,Thriller|Action".split("|");
+const GENRES = DATA.films.map(f => (f.genres || []).join(","));
 const genreOf = s => GENRES[s.k].split(",")[0];
 // Access flags per showing: C = closed captions, A = accessibility devices, O = open captions.
 const accOf = s => s.acc;
